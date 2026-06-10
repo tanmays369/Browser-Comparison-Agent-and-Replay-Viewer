@@ -1,0 +1,51 @@
+STRUCTURED_LISTING (top items pulled from <article> DOM):
+1. deepseek-ai/DeepSeek-R1 | deepseek-ai/DeepSeek-R1 | Text Generation | • | 685B | • | Updated Mar 27, 2025 | • | 5.35M | • | • | 13.4k
+2. meta-llama/Meta-Llama-3-8B | meta-llama/Meta-Llama-3-8B | Text Generation | • | 8B | • | Updated Sep 27, 2024 | • | 1.3M | • | • | 6.57k
+3. meta-llama/Llama-3.1-8B-Instruct | meta-llama/Llama-3.1-8B-Instruct | Text Generation | • | 8B | • | Updated Sep 25, 2024 | • | 10M | • | • | 6.04k
+4. bigscience/bloom | bigscience/bloom | Text Generation | • | 176B | • | Updated Jul 28, 2023 | • | 6.12k | • | 5.01k
+5. openai/gpt-oss-120b | openai/gpt-oss-120b | Text Generation | • | 120B | • | Updated Aug 26, 2025 | • | 4.01M | • | • | 4.87k
+6. meta-llama/Llama-2-7b-chat-hf | meta-llama/Llama-2-7b-chat-hf | Text Generation | • | 7B | • | Updated Apr 17, 2024 | • | 252k | • | 4.77k
+7. deepseek-ai/DeepSeek-V4-Pro | deepseek-ai/DeepSeek-V4-Pro | Text Generation | • | 862B | • | Updated 2 days ago | • | 4.3M | • | • | 4.74k
+8. openai/gpt-oss-20b | openai/gpt-oss-20b | Text Generation | • | 22B | • | Updated Aug 26, 2025 | • | 6.75M | • | • | 4.69k
+9. meta-llama/Meta-Llama-3-8B-Instruct | meta-llama/Meta-Llama-3-8B-Instruct | Text Generation | • | 8B | • | Updated Jun 19, 2025 | • | 1.36M | • | • | 4.58k
+10. mistralai/Mistral-7B-v0.1 | mistralai/Mistral-7B-v0.1 | Text Generation | • | 7B | • | Updated Jul 24, 2025 | • | 532k | • | • | 4.11k
+
+TRAFILATURA_EXTRACT:
+deepseek-ai/DeepSeek-R1
+Text Generation • 685B • Updated • 5.35M • • 13.4k
+Tasks
+Parameters
+Libraries
+Inference Providers
+323,585
+Active filters: text-generation, transformers
+Text Generation • 685B • Updated • 5.35M • • 13.4k
+Text Generation • 8B • Updated • 1.3M • • 6.57k
+Text Generation • 8B • Updated • 10M • • 6.04k
+Text Generation • 176B • Updated • 6.12k • 5.01k
+Text Generation • 120B • Updated • 4.01M • • 4.87k
+Text Generation • 7B • Updated • 252k • 4.77k
+Text Generation • 862B • Updated • 4.3M • • 4.74k
+Text Generation • 22B • Updated • 6.75M • • 4.69k
+Text Generation • 8B • Updated • 1.36M • • 4.58k
+Text Generation • 7B • Updated • 532k • • 4.11k
+Text Generation • 685B • Updated • 1.01M • • 4.09k
+Text Generation • 3B • Updated • 458k • • 3.47k
+Text Generation • 9B • Updated • 27.1k • • 3.35k
+Text Generation • 0.1B • Updated • 13.7M • 3.29k
+Text Generation • 7B • Updated • 1.62M • • 3.16k
+Text Generation • 685B • Updated • 806k • • 3.13k
+Text Generation • 16B • Updated • 22.9k • 2.96k
+Text Generation • 33B • Updated • 52.7k • • 2.93k
+Text Generation • 71B • Updated • 691k • • 2.81k
+Text Generation • 685B • Updated • 6.41M • • 2.45k
+Text Generation • 1B • Updated • 2.1M • • 2.44k
+Text Generation • 42B • Updated • 30k • 2.44k
+Text Generation • 1T • Updated • 554k • • 2.36k
+Text Generation • 7B • Updated • 726k • 2.32k
+Text Generation • 15B • Updated • 810k • • 2.25k
+Text Generation • 8B • Updated • 1.27M • • 2.25k
+Text Generation • 3B • Updated • 1.51M • • 2.21k
+Text Generation • 69B • Updated • 86.6k • 2.21k
+Text Generation • 754B • Updated • 97.3k • • 2.09k
+Text Generation • 71B • Updated • 13.5k • • 2.07k

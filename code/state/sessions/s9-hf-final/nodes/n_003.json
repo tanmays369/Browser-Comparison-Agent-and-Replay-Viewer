@@ -1,0 +1,49 @@
+{
+  "node_id": "n:3",
+  "skill": "distiller",
+  "status": "complete",
+  "inputs": [
+    "n:2"
+  ],
+  "result": {
+    "success": true,
+    "agent_name": "distiller",
+    "output": {
+      "models": [
+        {
+          "model_name": "deepseek-ai/DeepSeek-R1",
+          "parameter_count": "685B",
+          "likes": "13.4k",
+          "one_line_description": "Text Generation model with 685B parameters"
+        },
+        {
+          "model_name": "meta-llama/Meta-Llama-3-8B",
+          "parameter_count": "8B",
+          "likes": "6.57k",
+          "one_line_description": "Text Generation model with 8B parameters"
+        },
+        {
+          "model_name": "meta-llama/Llama-3.1-8B-Instruct",
+          "parameter_count": "8B",
+          "likes": "6.04k",
+          "one_line_description": "Text Generation model with 8B parameters"
+        }
+      ],
+      "source_evidence": {
+        "active_filters": "Active filters: text-generation, transformers\n",
+        "final_url": "https://huggingface.co/models?pipeline_tag=text-generation&library=transformers&sort=likes"
+      }
+    },
+    "artifacts": [],
+    "successors": [],
+    "cost": 0.0,
+    "elapsed_s": 19.328373908996582,
+    "provider": "ollama",
+    "error": null,
+    "error_code": null
+  },
+  "prompt_sent": "You are the Distiller skill. You receive raw text (typically the\n`findings` of one or more Researcher nodes, or the `chunks` of a\nRetriever node) and produce a small structured record.\n\nYou make no tool calls. You do no web access. Everything you need is\nalready in the prompt under INPUTS.\n\nProcedure:\n  1. Identify what fields the user's question implies (people, dates,\n     numbers, comparisons, percentages, attributions).\n  2. Pull those fields out of the inputs.\n  3. Emit a compact JSON record. Fields with no evidence in the inputs\n     are omitted, not made up.\n\nOutput schema (JSON, no prose, no markdown fences):\n\n  {\n    \"fields\": { \"<field_name>\": \"<value>\", ... },\n    \"rationale\": \"<one short sentence saying which input supports each field>\"\n  }\n\nNotes:\n  - The fields dictionary is the load-bearing output; downstream\n    Formatter nodes read it.\n  - When the question is a comparison (`fastest growing`, `largest`),\n    emit a `comparison` key with `winner: <id>` and `reason: <short>`.\n  - When the question's evidence is missing, set `fields: {}` and put\n    the gap in `rationale`. Do not invent.\n\nA Critic node may run after you. Its evaluation will fail if you\ninvented fields or made claims unsupported by the inputs.\n\nQUESTION: From the page listing extract the top 3 model cards. For each card emit: model_name (full slug like 'org/repo'), parameter_count (e.g. '8B', '685B'), likes (e.g. '13.4k'), one_line_description (≤ 18 words summarising what the model does). Also include a `source_evidence` field that quotes the 'Active filters:' line verbatim from the input AND quotes the final URL — this proves to the downstream Critic that the listing is filtered to text-generation + Transformers and sorted by Most likes. Return JSON: {\"models\": [{\"model_name\":..., \"parameter_count\":..., \"likes\":..., \"one_line_description\":...}, ...], \"source_evidence\": {\"active_filters\":..., \"final_url\":...}}\n\nINPUTS:\n[\n  {\n    \"id\": \"n:2\",\n    \"kind\": \"upstream\",\n    \"skill\": \"browser\",\n    \"output\": {\n      \"url\": \"https://huggingface.co/models\",\n      \"goal\": \"Click filter `Text Generation`, click filter `Transformers`, open Sort dropdown, click `Most likes`; extract the top 3 model cards.\",\n      \"path\": \"deterministic\",\n      \"turns\": 4,\n      \"content\": \"STRUCTURED_LISTING (top items pulled from <article> DOM):\\n1. deepseek-ai/DeepSeek-R1 | deepseek-ai/DeepSeek-R1 | Text Generation | \\u2022 | 685B | \\u2022 | Updated Mar 27, 2025 | \\u2022 | 5.35M | \\u2022 | \\u2022 | 13.4k\\n2. meta-llama/Meta-Llama-3-8B | meta-llama/Meta-Llama-3-8B | Text Generation | \\u2022 | 8B | \\u2022 | Updated Sep 27, 2024 | \\u2022 | 1.3M | \\u2022 | \\u2022 | 6.57k\\n3. meta-llama/Llama-3.1-8B-Instruct | meta-llama/Llama-3.1-8B-Instruct | Text Generation | \\u2022 | 8B | \\u2022 | Updated Sep 25, 2024 | \\u2022 | 10M | \\u2022 | \\u2022 | 6.04k\\n4. bigscience/bloom | bigscience/bloom | Text Generation | \\u2022 | 176B | \\u2022 | Updated Jul 28, 2023 | \\u2022 | 6.12k | \\u2022 | 5.01k\\n5. openai/gpt-oss-120b | openai/gpt-oss-120b | Text Generation | \\u2022 | 120B | \\u2022 | Updated Aug 26, 2025 | \\u2022 | 4.01M | \\u2022 | \\u2022 | 4.87k\\n6. meta-llama/Llama-2-7b-chat-hf | meta-llama/Llama-2-7b-chat-hf | Text Generation | \\u2022 | 7B | \\u2022 | Updated Apr 17, 2024 | \\u2022 | 252k | \\u2022 | 4.77k\\n7. deepseek-ai/DeepSeek-V4-Pro | deepseek-ai/DeepSeek-V4-Pro | Text Generation | \\u2022 | 862B | \\u2022 | Updated 2 days ago | \\u2022 | 4.3M | \\u2022 | \\u2022 | 4.74k\\n8. openai/gpt-oss-20b | openai/gpt-oss-20b | Text Generation | \\u2022 | 22B | \\u2022 | Updated Aug 26, 2025 | \\u2022 | 6.75M | \\u2022 | \\u2022 | 4.69k\\n9. meta-llama/Meta-Llama-3-8B-Instruct | meta-llama/Meta-Llama-3-8B-Instruct | Text Generation | \\u2022 | 8B | \\u2022 | Updated Jun 19, 2025 | \\u2022 | 1.36M | \\u2022 | \\u2022 | 4.58k\\n10. mistralai/Mistral-7B-v0.1 | mistralai/Mistral-7B-v0.1 | Text Generation | \\u2022 | 7B | \\u2022 | Updated Jul 24, 2025 | \\u2022 | 532k | \\u2022 | \\u2022 | 4.11k\\n\\nTRAFILATURA_EXTRACT:\\ndeepseek-ai/DeepSeek-R1\\nText Generation \\u2022 685B \\u2022 Updated \\u2022 5.35M \\u2022 \\u2022 13.4k\\nTasks\\nParameters\\nLibraries\\nInference Providers\\n323,585\\nActive filters: text-generation, transformers\\nText Generation \\u2022 685B \\u2022 Updated \\u2022 5.35M \\u2022 \\u2022 13.4k\\nText Generation \\u2022 8B \\u2022 Updated \\u2022 1.3M \\u2022 \\u2022 6.57k\\nText Generation \\u2022 8B \\u2022 Updated \\u2022 10M \\u2022 \\u2022 6.04k\\nText Generation \\u2022 176B \\u2022 Updated \\u2022 6.12k \\u2022 5.01k\\nText Generation \\u2022 120B \\u2022 Updated \\u2022 4.01M \\u2022 \\u2022 4.87k\\nText Generation \\u2022 7B \\u2022 Updated \\u2022 252k \\u2022 4.77k\\nText Generation \\u2022 862B \\u2022 Updated \\u2022 4.3M \\u2022 \\u2022 4.74k\\nText Generation \\u2022 22B \\u2022 Updated \\u2022 6.75M \\u2022 \\u2022 4.69k\\nText Generation \\u2022 8B \\u2022 Updated \\u2022 1.36M \\u2022 \\u2022 4.58k\\nText Generation \\u2022 7B \\u2022 Updated \\u2022 532k \\u2022 \\u2022 4.11k\\nText Generation \\u2022 685B \\u2022 Updated \\u2022 1.01M \\u2022 \\u2022 4.09k\\nText Generation \\u2022 3B \\u2022 Updated \\u2022 458k \\u2022 \\u2022 3.47k\\nText Generation \\u2022 9B \\u2022 Updated \\u2022 27.1k \\u2022 \\u2022 3.35k\\nText Generation \\u2022 0.1B \\u2022 Updated \\u2022 13.7M \\u2022 3.29k\\nText Generation \\u2022 7B \\u2022 Updated \\u2022 1.62M \\u2022 \\u2022 3.16k\\nText Generation \\u2022 685B \\u2022 Updated \\u2022 806k \\u2022 \\u2022 3.13k\\nText Generation \\u2022 16B \\u2022 Updated \\u2022 22.9k \\u2022 2.96k\\nText Generation \\u2022 33B \\u2022 Updated \\u2022 52.7k \\u2022 \\u2022 2.93k\\nText Generation \\u2022 71B \\u2022 Updated \\u2022 691k \\u2022 \\u2022 2.81k\\nText Generation \\u2022 685B \\u2022 Updated \\u2022 6.41M \\u2022 \\u2022 2.45k\\nText Generation \\u2022 1B \\u2022 Updated \\u2022 2.1M \\u2022 \\u2022 2.44k\\nText Generation \\u2022 42B \\u2022 Updated \\u2022 30k \\u2022 2.44k\\nText Generation \\u2022 1T \\u2022 Updated \\u2022 554k \\u2022 \\u2022 2.36k\\nText Generation \\u2022 7B \\u2022 Updated \\u2022 726k \\u2022 2.32k\\nText Generation \\u2022 15B \\u2022 Updated \\u2022 810k \\u2022 \\u2022 2.25k\\nText Generation \\u2022 8B \\u2022 Updated \\u2022 1.27M \\u2022 \\u2022 2.25k\\nText Generation \\u2022 3B \\u2022 Updated \\u2022 1.51M \\u2022 \\u2022 2.21k\\nText Generation \\u2022 69B \\u2022 Updated \\u2022 86.6k \\u2022 2.21k\\nText Generation \\u2022 754B \\u2022 Updated \\u2022 97.3k \\u2022 \\u2022 2.09k\\nText Generation \\u2022 71B \\u2022 Updated \\u2022 13.5k \\u2022 \\u2022 2.07k\",\n      \"actions\": [\n        {\n          \"turn\": 1,\n          \"actions\": [\n            {\n              \"action\": \"click\",\n              \"selector\": \"a:has-text('Text Generation')\"\n            }\n          ],\n          \"outcome\": \"ok\"\n        },\n        {\n          \"turn\": 2,\n          \"actions\": [\n            {\n              \"action\": \"click\",\n              \"selector\": \"a:has-text('Transformers')\"\n            }\n          ],\n          \"outcome\": \"ok\"\n        },\n        {\n          \"turn\": 3,\n          \"actions\": [\n            {\n              \"action\": \"click\",\n              \"selector\": \"button:has-text('Sort:')\"\n            }\n          ],\n          \"outcome\": \"ok\"\n        },\n        {\n          \"turn\": 4,\n          \"actions\": [\n            {\n              \"action\": \"click\",\n              \"selector\": \"button:has-text('Most likes')\"\n            }\n          ],\n          \"outcome\": \"ok\"\n        }\n      ],\n      \"final_url\": \"https://huggingface.co/models?pipeline_tag=text-generation&library=transformers&sort=likes\"\n    }\n  }\n]",
+  "started_at": 1781055129.868117,
+  "completed_at": 1781055149.196492,
+  "retries": 0
+}

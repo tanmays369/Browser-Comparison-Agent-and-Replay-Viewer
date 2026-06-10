@@ -1,0 +1,29 @@
+# Secrets — never commit
+.env
+.env.local
+
+# Virtual environments (regenerated from pyproject / uv)
+code/.venv/
+llm_gatewayV9/.venv/
+
+# Gateway runtime ledgers / usage
+llm_gatewayV9/*.db
+llm_gatewayV9/usage.json
+
+# Local runtime caches (regenerated each run) — keep state/sessions + reports
+code/state/index.faiss
+code/state/index_ids.json
+code/state/memory.json
+code/sandbox/*.txt
+logs/*.log
+
+# Build / cache artifacts
+**/__pycache__/
+**/*.pyc
+**/uv.lock
+**/.pytest_cache/
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store

@@ -1,0 +1,78 @@
+{
+  "node_id": "n:1",
+  "skill": "planner",
+  "status": "complete",
+  "inputs": [
+    "USER_QUERY"
+  ],
+  "result": {
+    "success": true,
+    "agent_name": "planner",
+    "output": {
+      "rationale": "Site recipe — huggingface.co/models has stable selectors for the three filter / sort widgets and zero JavaScript-rendered content gates, so the cheapest honest path is four deterministic clicks (Layer 2a) and a single page extract afterwards.",
+      "nodes": [
+        {
+          "skill": "browser",
+          "inputs": [
+            "USER_QUERY",
+            "n:p1"
+          ],
+          "metadata": {
+            "label": "bHF",
+            "url": "https://huggingface.co/models",
+            "goal": "filter Tasks=Text Generation, Libraries=Transformers, Sort=Most Likes; extract top 3 model cards",
+            "selectors": [
+              {
+                "action": "click",
+                "selector": "a:has-text('Text Generation')"
+              },
+              {
+                "action": "click",
+                "selector": "a:has-text('Transformers')"
+              },
+              {
+                "action": "click",
+                "selector": "button:has-text('Sort:')"
+              },
+              {
+                "action": "click",
+                "selector": "button:has-text('Most likes')"
+              }
+            ]
+          }
+        },
+        {
+          "skill": "distiller",
+          "inputs": [
+            "n:bHF"
+          ],
+          "metadata": {
+            "label": "dHF"
+          }
+        },
+        {
+          "skill": "formatter",
+          "inputs": [
+            "USER_QUERY",
+            "n:dHF"
+          ],
+          "metadata": {
+            "label": "out"
+          }
+        }
+      ],
+      "recipe": "hf_deterministic"
+    },
+    "artifacts": [],
+    "successors": [],
+    "cost": 0.0,
+    "elapsed_s": 0.0,
+    "provider": "recipe",
+    "error": null,
+    "error_code": null
+  },
+  "prompt_sent": "(recipe: hf_deterministic — no LLM call; see compare_hf.py for the four-selector plan)",
+  "started_at": 1781055111.07773,
+  "completed_at": 1781055111.07773,
+  "retries": 0
+}

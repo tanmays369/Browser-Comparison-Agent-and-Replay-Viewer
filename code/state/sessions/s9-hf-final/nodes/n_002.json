@@ -1,0 +1,74 @@
+{
+  "node_id": "n:2",
+  "skill": "browser",
+  "status": "complete",
+  "inputs": [
+    "USER_QUERY",
+    "n:1"
+  ],
+  "result": {
+    "success": true,
+    "agent_name": "browser",
+    "output": {
+      "url": "https://huggingface.co/models",
+      "goal": "Click filter `Text Generation`, click filter `Transformers`, open Sort dropdown, click `Most likes`; extract the top 3 model cards.",
+      "path": "deterministic",
+      "turns": 4,
+      "content": "STRUCTURED_LISTING (top items pulled from <article> DOM):\n1. deepseek-ai/DeepSeek-R1 | deepseek-ai/DeepSeek-R1 | Text Generation | • | 685B | • | Updated Mar 27, 2025 | • | 5.35M | • | • | 13.4k\n2. meta-llama/Meta-Llama-3-8B | meta-llama/Meta-Llama-3-8B | Text Generation | • | 8B | • | Updated Sep 27, 2024 | • | 1.3M | • | • | 6.57k\n3. meta-llama/Llama-3.1-8B-Instruct | meta-llama/Llama-3.1-8B-Instruct | Text Generation | • | 8B | • | Updated Sep 25, 2024 | • | 10M | • | • | 6.04k\n4. bigscience/bloom | bigscience/bloom | Text Generation | • | 176B | • | Updated Jul 28, 2023 | • | 6.12k | • | 5.01k\n5. openai/gpt-oss-120b | openai/gpt-oss-120b | Text Generation | • | 120B | • | Updated Aug 26, 2025 | • | 4.01M | • | • | 4.87k\n6. meta-llama/Llama-2-7b-chat-hf | meta-llama/Llama-2-7b-chat-hf | Text Generation | • | 7B | • | Updated Apr 17, 2024 | • | 252k | • | 4.77k\n7. deepseek-ai/DeepSeek-V4-Pro | deepseek-ai/DeepSeek-V4-Pro | Text Generation | • | 862B | • | Updated 2 days ago | • | 4.3M | • | • | 4.74k\n8. openai/gpt-oss-20b | openai/gpt-oss-20b | Text Generation | • | 22B | • | Updated Aug 26, 2025 | • | 6.75M | • | • | 4.69k\n9. meta-llama/Meta-Llama-3-8B-Instruct | meta-llama/Meta-Llama-3-8B-Instruct | Text Generation | • | 8B | • | Updated Jun 19, 2025 | • | 1.36M | • | • | 4.58k\n10. mistralai/Mistral-7B-v0.1 | mistralai/Mistral-7B-v0.1 | Text Generation | • | 7B | • | Updated Jul 24, 2025 | • | 532k | • | • | 4.11k\n\nTRAFILATURA_EXTRACT:\ndeepseek-ai/DeepSeek-R1\nText Generation • 685B • Updated • 5.35M • • 13.4k\nTasks\nParameters\nLibraries\nInference Providers\n323,585\nActive filters: text-generation, transformers\nText Generation • 685B • Updated • 5.35M • • 13.4k\nText Generation • 8B • Updated • 1.3M • • 6.57k\nText Generation • 8B • Updated • 10M • • 6.04k\nText Generation • 176B • Updated • 6.12k • 5.01k\nText Generation • 120B • Updated • 4.01M • • 4.87k\nText Generation • 7B • Updated • 252k • 4.77k\nText Generation • 862B • Updated • 4.3M • • 4.74k\nText Generation • 22B • Updated • 6.75M • • 4.69k\nText Generation • 8B • Updated • 1.36M • • 4.58k\nText Generation • 7B • Updated • 532k • • 4.11k\nText Generation • 685B • Updated • 1.01M • • 4.09k\nText Generation • 3B • Updated • 458k • • 3.47k\nText Generation • 9B • Updated • 27.1k • • 3.35k\nText Generation • 0.1B • Updated • 13.7M • 3.29k\nText Generation • 7B • Updated • 1.62M • • 3.16k\nText Generation • 685B • Updated • 806k • • 3.13k\nText Generation • 16B • Updated • 22.9k • 2.96k\nText Generation • 33B • Updated • 52.7k • • 2.93k\nText Generation • 71B • Updated • 691k • • 2.81k\nText Generation • 685B • Updated • 6.41M • • 2.45k\nText Generation • 1B • Updated • 2.1M • • 2.44k\nText Generation • 42B • Updated • 30k • 2.44k\nText Generation • 1T • Updated • 554k • • 2.36k\nText Generation • 7B • Updated • 726k • 2.32k\nText Generation • 15B • Updated • 810k • • 2.25k\nText Generation • 8B • Updated • 1.27M • • 2.25k\nText Generation • 3B • Updated • 1.51M • • 2.21k\nText Generation • 69B • Updated • 86.6k • 2.21k\nText Generation • 754B • Updated • 97.3k • • 2.09k\nText Generation • 71B • Updated • 13.5k • • 2.07k",
+      "actions": [
+        {
+          "turn": 1,
+          "actions": [
+            {
+              "action": "click",
+              "selector": "a:has-text('Text Generation')"
+            }
+          ],
+          "outcome": "ok"
+        },
+        {
+          "turn": 2,
+          "actions": [
+            {
+              "action": "click",
+              "selector": "a:has-text('Transformers')"
+            }
+          ],
+          "outcome": "ok"
+        },
+        {
+          "turn": 3,
+          "actions": [
+            {
+              "action": "click",
+              "selector": "button:has-text('Sort:')"
+            }
+          ],
+          "outcome": "ok"
+        },
+        {
+          "turn": 4,
+          "actions": [
+            {
+              "action": "click",
+              "selector": "button:has-text('Most likes')"
+            }
+          ],
+          "outcome": "ok"
+        }
+      ],
+      "final_url": "https://huggingface.co/models?pipeline_tag=text-generation&library=transformers&sort=likes"
+    },
+    "artifacts": [],
+    "successors": [],
+    "cost": 0.0,
+    "elapsed_s": 17.252302169799805,
+    "provider": "",
+    "error": null,
+    "error_code": null
+  },
+  "prompt_sent": "The Browser skill fetches and interacts with web pages. It walks a\nfour-layer cascade starting from the cheapest path (HTML extraction)\nand escalating only when needed (deterministic selectors, accessibility\ntree, then visual set-of-marks with a vision model). The escalation\nis internal; you pass `url` and `goal`, the skill chooses the layer.\n\nInputs: `metadata.url` (required), `metadata.goal` (required, free-text\ndescription of what to extract or do). Output: `BrowserOutput` with\n`content` (for extraction goals) or `actions` plus `final_url` (for\ninteraction goals), and `path` reporting the cascade layer that\nactually ran. When the page is gated by CAPTCHA or login, the skill\nreturns `error_code=\"gateway_blocked\"` and no content; the Planner\nshould route around by trying a different source URL or by handing\nback to the user.\n\nUSER_QUERY: Compare the top 3 most-liked Hugging Face models tagged for text-generation built on the Transformers library. For each, give the model name, parameter count or size, the number of likes, and a one-line description. Return a structured comparison.\n\nINPUTS:\n[\n  {\n    \"id\": \"USER_QUERY\",\n    \"kind\": \"query\",\n    \"value\": \"Compare the top 3 most-liked Hugging Face models tagged for text-generation built on the Transformers library. For each, give the model name, parameter count or size, the number of likes, and a one-line description. Return a structured comparison.\"\n  },\n  {\n    \"id\": \"n:1\",\n    \"kind\": \"upstream\",\n    \"skill\": \"planner\",\n    \"output\": {\n      \"rationale\": \"Site recipe \\u2014 huggingface.co/models has stable selectors for the three filter / sort widgets and zero JavaScript-rendered content gates, so the cheapest honest path is four deterministic clicks (Layer 2a) and a single page extract afterwards.\",\n      \"nodes\": [\n        {\n          \"skill\": \"browser\",\n          \"inputs\": [\n            \"USER_QUERY\",\n            \"n:p1\"\n          ],\n          \"metadata\": {\n            \"label\": \"bHF\",\n            \"url\": \"https://huggingface.co/models\",\n            \"goal\": \"filter Tasks=Text Generation, Libraries=Transformers, Sort=Most Likes; extract top 3 model cards\",\n            \"selectors\": [\n              {\n                \"action\": \"click\",\n                \"selector\": \"a:has-text('Text Generation')\"\n              },\n              {\n                \"action\": \"click\",\n                \"selector\": \"a:has-text('Transformers')\"\n              },\n              {\n                \"action\": \"click\",\n                \"selector\": \"button:has-text('Sort:')\"\n              },\n              {\n                \"action\": \"click\",\n                \"selector\": \"button:has-text('Most likes')\"\n              }\n            ]\n          }\n        },\n        {\n          \"skill\": \"distiller\",\n          \"inputs\": [\n            \"n:bHF\"\n          ],\n          \"metadata\": {\n            \"label\": \"dHF\"\n          }\n        },\n        {\n          \"skill\": \"formatter\",\n          \"inputs\": [\n            \"USER_QUERY\",\n            \"n:dHF\"\n          ],\n          \"metadata\": {\n            \"label\": \"out\"\n          }\n        }\n      ],\n      \"recipe\": \"hf_deterministic\"\n    }\n  }\n]",
+  "started_at": 1781055112.6008987,
+  "completed_at": 1781055129.8532019,
+  "retries": 0
+}

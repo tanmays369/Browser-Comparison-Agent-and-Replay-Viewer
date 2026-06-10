@@ -1,0 +1,29 @@
+# V9 agent → provider pinning.
+#
+# Strategy for this S9 run: chat-heavy skills that emit small, flat JSON
+# (planner, distiller, critic, retriever) run on local Ollama qwen2.5:7b
+# fine. The Formatter is pinned to a CLOUD model: qwen2.5:7b emits the
+# final comparison table as a JSON string containing raw, unescaped
+# newlines, which is invalid JSON, so parse_skill_json() falls back to
+# {} and the run ends with an empty final_answer. Rather than loosen the
+# orchestrator's JSON parser to accommodate a weak local model, the
+# Formatter goes to Cerebras gpt-oss-120b, which escapes newlines
+# correctly and produces a valid {"final_answer": "...markdown table..."}.
+# (Gemini was 502 and Groq was intermittently 503 at run time; Cerebras
+# was the healthy cloud provider.)
+#
+# The Browser skill's a11y / vision sub-channels route through the
+# gateway's own provider logic; the `browser` pin below only affects the
+# a11y text-judge channel. Researcher stays on a cloud model because
+# Tavily/web_search tool-use plays better with cloud function-calling.
+
+planner: ollama
+retriever: ollama
+researcher: groq
+distiller: ollama
+summariser: ollama
+critic: ollama
+formatter: cerebras
+sandbox_executor: ollama
+coder: ollama
+browser: ollama

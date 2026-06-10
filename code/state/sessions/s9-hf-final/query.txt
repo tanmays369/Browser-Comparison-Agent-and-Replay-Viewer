@@ -1,0 +1,1 @@
+Compare the top 3 most-liked Hugging Face models tagged for text-generation built on the Transformers library. For each, give the model name, parameter count or size, the number of likes, and a one-line description. Return a structured comparison.
